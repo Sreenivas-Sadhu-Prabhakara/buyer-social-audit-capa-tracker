@@ -1,0 +1,22 @@
+# the built binary
+/buyer-social-audit-capa-tracker
+/buyer-social-audit-capa-tracker.exe
+
+# scratch space for this build
+.tmp/
+
+# the register — this file points at a factory's age proofs and wage
+# registers. Never commit it.
+*-data.json
+*-data.json.tmp-*
+evidence-vault.csv
+corrective-actions.csv
+self-assessment.csv
+capa-ledger-trail.csv
+
+# editor and OS litter
+.DS_Store
+*.swp
+*~
+.idea/
+.vscode/

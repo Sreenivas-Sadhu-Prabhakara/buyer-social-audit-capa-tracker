@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+<title>Buyer Social-Audit CAPA Tracker · Open MSME</title>
+<meta name="description" content="A free, single-binary tool for garment export factories preparing for a buyer's social audit: a self-assessment against the code your customer sent you, an index of where your evidence is kept with expiry reminders, and an append-only corrective-action ledger that says plainly whether any evidence stands behind each claimed closure. Ships no audit code and establishes no compliance.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> Social-Audit CAPA Tracker <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Garment export · India and the Philippines</p>
+    <h1>Buyer social-audit CAPA tracker for garment export factories</h1>
+    <p class="lede">A brand asks for SMETA, amfori BSCI, WRAP or SA8000. The factory spends three weeks finding age proofs, wage registers, fire-drill records and OT consents, gets a corrective-action list back, and then loses it in email. This keeps the self-assessment, the evidence index and the corrective actions in one place — and refuses to let “we never looked at that” read like “we comply”.</p>
+    <div class="who">
+      <span class="pill">Compliance and HR managers at garment export factories</span>
+      <span class="pill reg">SMETA/Sedex · amfori BSCI · WRAP · SA8000 — named, never reproduced</span>
+      <span class="pill">One binary, runs on your own machine</span>
+    </div>
+  </section>
+
+  <div class="prose">
+
+    <div class="note">
+      <p><strong>This tool does not make anybody compliant, and it says so on every screen it draws.</strong> A self-assessment is the factory's own record of its own work. It establishes nothing, certifies nothing and proves nothing to an auditor. Every status it prints carries the basis it rests on and the fact that nobody outside the factory has confirmed it.</p>
+      <p>It is also not an audit-washing aid. It will not generate narrative text that presents a factory as compliant, and there is no feature anywhere in it that helps an open non-conformance disappear before a follow-up audit. Where something is open, the tool's job is to keep it visible to the factory's own managers.</p>
+    </div>
+
+    <h2>What it does</h2>
+
+    <p>Three things, and the honesty of all three rests on one distinction that most spreadsheets lose.</p>
+
+    <p><strong>A self-assessment against the code <em>you</em> loaded.</strong> You type in, in your own short words, the requirements your customer is assessing you against, and record where you have got to on each: met, met with an observation, a non-conformance graded minor / major / critical, not applicable with a reason — or <em>not yet assessed</em>, which is where every requirement starts and which is counted as its own thing for ever after.</p>
+
+    <p><strong>An evidence vault that holds no documents.</strong> Each row says what a document is, where the paper is kept, the dates on it and how complete the file is. The tool works out whether it is in date — including whether it will still be in date when the audit window closes, which is the case that catches factories out.</p>
+
+    <p><strong>An append-only corrective-action ledger.</strong> Each action gets an owner, a due date and a trail. There is no edit button and no delete button, in the interface or in the API. A correction is a new entry that names the entry it supersedes, and both stay in the trail.</p>
+
+    <h2>The distinction the whole tool turns on</h2>
+
+    <p>On an audit-readiness board, <strong>“no evidence recorded” and “compliant” are opposite claims</strong>. A spreadsheet with a blank cell and a spreadsheet with a tick look similar at a glance and mean the reverse of each other. So this tool models six document states and keeps every one of them in its own column, in every roll-up, with no total that quietly absorbs the absences:</p>
+
+    <table class="breakdown">
+      <thead><tr><th>State</th><th>What it means</th><th>What it is not</th></tr></thead>
+      <tbody>
+        <tr><td><strong>nothing recorded</strong></td><td>The vault holds nothing against this row at all.</td><td>Not a pass. An absence. If the loaded code calls for it, it is blocking.</td></tr>
+        <tr><td><strong>expired</strong></td><td>Past its expiry date, reported with the days elapsed.</td><td>Never “0 days left”. An expired document reports how long it has been expired.</td></tr>
+        <tr><td><strong>expiring</strong></td><td>In date today, and not by the time the audit window closes — or inside your reminder lead.</td><td>Not a problem yet. It is a date you have to move before the auditor arrives.</td></tr>
+        <tr><td><strong>no expiry set</strong></td><td>A reference is recorded and no expiry date or validity period was given for it.</td><td><strong>Not “valid”.</strong> Nobody can call a date they never typed in current.</td></tr>
+        <tr><td><strong>recorded, in date</strong></td><td>Recorded, dated, and in date for the whole window.</td><td>Still your own record. Nobody outside has checked it.</td></tr>
+        <tr><td><strong>not applicable</strong></td><td>You say this document does not apply here, with a reason.</td><td>With no reason behind it, it is flagged — an unexplained exclusion is the first thing an auditor pulls on.</td></tr>
+      </tbody>
+    </table>
+
+    <p>The same rule runs through the self-assessment, where <strong>not yet assessed</strong> is a column of its own and never rolls up with “we meet this”; and through the corrective actions, where <strong>open</strong>, <strong>closed with evidence</strong> and <strong>closed with <em>no</em> evidence</strong> are three different claims and this tool will not merge the last two.</p>
+
+    <p>There is no readiness score and no percentage anywhere in the tool, deliberately. A percentage is how “eleven documents missing” becomes “89 per cent ready” on somebody's slide.</p>
+
+    <h2>Why it ships no audit code</h2>
+
+    <p>SMETA (the Sedex Members Ethical Trade Audit), <strong>amfori BSCI</strong>, <strong>WRAP</strong> and <strong>SA8000</strong> are real programmes. Their audit codes, pillars, clause text and question sets are the copyrighted property of <strong>Sedex Information Exchange Ltd</strong>, <strong>amfori</strong>, <strong>Worldwide Responsible Accredited Production</strong> and <strong>Social Accountability International</strong> respectively. <strong>None of that content is reproduced in this tool, in any form, paraphrased or otherwise.</strong> It is not shipped, not seeded, not hinted at by a placeholder, and there is no hidden file with a copy in it.</p>
+
+    <p>Two reasons, and the second is the one that would hurt a factory. The first is licensing: it is not ours to copy. The second is accuracy. These documents are revised — measurement criteria change, question sets are renumbered, a pillar is added. A factory working from a stale copy baked into a free tool would be preparing meticulously for an audit that no longer exists. <strong>The code you are audited against is the one your customer sent you, at the version they sent it.</strong> The tool asks you for the document title, the version and the date you received it, and marks your whole self-assessment <em>unconfirmed</em> on the board until somebody has checked that what is typed in matches that document at that version.</p>
+
+    <p>The one thing the tool does ship is twenty <strong>empty labelled slots</strong> for the evidence vault — “Fire safety NOC”, “Wage register — most recent month”, “Age proof file for young workers” and so on. They carry a label and a category and <em>nothing else</em>: no dates, no validity periods, no legal assertion. Every one of them reads “nothing recorded” until you fill it in, and the validity periods are left at nought deliberately, because how long a fire NOC or a factory licence runs depends on the authority that issued it and there is no national figure anybody could honestly seed.</p>
+
+    <h2>Who it's for</h2>
+    <p>Compliance officers, HR managers and owners at <strong>garment export factories in India and the Philippines</strong> facing a brand or retailer social audit — the ones where the person assembling the evidence is also the person running HR, and where the corrective-action list from the last audit is somewhere in an inbox.</p>
+    <p>It is just as useful between audits as before one. The expiry reminders are the mechanic that makes it worth opening when nothing is due.</p>
+
+    <h2>The append-only ledger, and the two clocks</h2>
+
+    <p>A corrective-action list that can be edited is worth very little at a follow-up audit, because the version the auditor is shown is not the version that existed when the action was raised. So the ledger here only appends.</p>
+
+    <p>It keeps <strong>two clocks and never mixes them</strong>:</p>
+    <ul>
+      <li><strong>Recorded at</strong> — this tool's own clock at the moment the entry was appended. It is not a field any request can set, so an entry cannot be back-dated through the interface or the API.</li>
+      <li><strong>You say it happened on</strong> — the date the author asserts. It may be in the past, because the guard rail really did go on before anybody typed it in. It may not be in the future, and it is labelled as an assertion everywhere it is shown.</li>
+    </ul>
+
+    <p>A correction is a new entry that <em>replaces</em> the entry it supersedes: the superseded entry stays in the trail, struck through and marked with the entry that replaced it, and contributes nothing to the state afterwards. That is why the tool refuses a half-filled correction — a correction that merged into what it replaced would let a part-finished form blank a due date nobody meant to touch, and a blanked due date is a corrective action that quietly stops being overdue. A closure claim cannot be corrected away at all; you reopen the action.</p>
+
+    <h3>Tamper-evident, and exactly what that means</h3>
+    <p>Each entry is hashed with SHA-256 over its own contents and the hash of the entry before it, under the version tag <code>social-audit-capa-v1</code>. A verify operation re-walks the chain and <strong>names the index of the first entry that no longer hashes to the value stored beside it</strong>, whether it was edited, removed or reordered.</p>
+    <p>That is a narrow claim and it is the only one made. <strong>It will not stop anyone editing the data file</strong> — the file belongs to whoever has the machine. It will tell you where the edit landed. It also cannot tell you the file was not replaced wholesale with one built from scratch; for that, write the head hash down somewhere outside the machine at the end of each round of corrective actions. The tool prints it for exactly that purpose.</p>
+
+    <h2>What it stores, and who can read it</h2>
+
+    <p>One JSON file, at the path given by <code>-data</code>, printed when the tool starts and shown in the interface. It is written with owner-only permissions (0600) and written atomically — to a temporary file in the same directory, then renamed into place — so an interrupted write cannot corrupt what you had.</p>
+
+    <p><strong>No document is ever uploaded or stored.</strong> Each vault row holds a <em>reference</em>: a path or a sentence in your own words saying where the paper is. The tool never reads it, copies it or sends it anywhere. There is no document vault here and there is not going to be one.</p>
+
+    <p>This matters more here than in most tools in this catalog. <strong>Age proofs exist precisely to show that no worker is underage</strong>, so the file they point at holds identity documents of people who may be very young and are certainly in a weak position. Wage registers are not far behind. A tool that held copies of those would be a tool that could leak them.</p>
+
+    <p><strong>What a copy of the data file would expose.</strong> Not your documents — it holds none. It would expose the shape of your compliance position: which documents you hold and which you do not, which are expired, every non-conformance you have recorded against yourself, every corrective action and whether you closed it with nothing behind it — and, row by row, <em>where in your factory the age proofs and wage registers are kept</em>. Treat the file the way you treat the cabinet it points at. On this machine it is readable by the account running the tool, by anyone with administrator rights, and by anyone holding a backup of it.</p>
+
+    <p>Nothing else leaves the machine. The interface is embedded in the binary, the tool binds to loopback, and it makes <strong>no outbound network call of any kind</strong> — no account, no telemetry, no analytics, no update check, no third-party script or font, and no connection to Sedex, amfori, WRAP, SAI or any brand portal. No text you type is ever written to a log, and no export filename ever carries anything from your data.</p>
+
+    <h2>Install &amp; run</h2>
+    <p>One binary, nothing outside the Go standard library. With Go 1.25 or later:</p>
+    <pre># build it once, then run the binary anywhere
+go build -o buyer-social-audit-capa-tracker .
+./buyer-social-audit-capa-tracker
+
+# or run it straight from the source directory
+go run .
+
+# choose a different port or data file
+./buyer-social-audit-capa-tracker -addr 127.0.0.1:8137 -data ~/audit.json
+
+# run the tests
+go test ./...</pre>
+    <p>Then open <code>http://127.0.0.1:8080/</code>. It binds to the loopback address, so it is not reachable from your network unless you deliberately change <code>-addr</code>.</p>
+    <p>Start under <strong>Settings &amp; data</strong>: say which scheme and which document your buyer sent you, set the audit window, then add the empty vault slots and type in the dates from your own papers. Then work through the code your customer sent, a few requirements at a time.</p>
+
+    <h2>Features</h2>
+    <div class="featgrid">
+      <div class="feat">
+        <h3>Six document states, never five</h3>
+        <p>Recorded, expiring, expired, no expiry set, nothing recorded and not applicable. Each has its own column in every roll-up, and each prints the basis it rests on.</p>
+      </div>
+      <div class="feat">
+        <h3>Expiry against your audit window</h3>
+        <p>A certificate that is in date today and expires on the second day of the audit is flagged now, naming the window it was measured against.</p>
+      </div>
+      <div class="feat">
+        <h3>Days elapsed, not days left</h3>
+        <p>An expired document reports how long it has been expired. It never prints “0 days left”, which is what a naive countdown does and is the most dangerous label a readiness board can carry.</p>
+      </div>
+      <div class="feat">
+        <h3>Three closure states</h3>
+        <p>Open, closed with evidence, and closed with no evidence. The last is the one a manager needs to see, so it sits above the closed ones on the list rather than below them.</p>
+      </div>
+      <div class="feat">
+        <h3>Append-only trail</h3>
+        <p>No edit path, no delete path, no back-dating. Corrections supersede; the original stays, struck through. Every state on the board is replayed from the entries rather than stored.</p>
+      </div>
+      <div class="feat">
+        <h3>A chain check that names the entry</h3>
+        <p>SHA-256 over each entry and the one before it, version-tagged. Verify re-walks it and names the index where it breaks.</p>
+      </div>
+      <div class="feat">
+        <h3>References, never documents</h3>
+        <p>The vault points at paper; it never holds it. Optionally store a SHA-256 of your own scan, which you compute, so you can show later that the file you produce at the audit is the one you recorded.</p>
+      </div>
+      <div class="feat">
+        <h3>Unconfirmed is a visible state</h3>
+        <p>Dates nobody has checked against the paper, and a loaded code nobody has checked against the document, are both flagged on the board — not only in a README.</p>
+      </div>
+      <div class="feat">
+        <h3>Exports that disclaim themselves</h3>
+        <p>Four CSVs, each opening with two rows: that the layout is this tool's own, and that the contents prove nothing to an auditor.</p>
+      </div>
+    </div>
+
+    <h2>Where we stopped short, deliberately</h2>
+    <details class="assumptions">
+      <summary>Everything this tool refuses to do, and why</summary>
+      <p><strong>No audit code content, of any scheme.</strong> See above. There is no file in this repository containing a SMETA, BSCI, WRAP or SA8000 clause, question or checklist, and there never will be.</p>
+      <p><strong>No compliance verdict.</strong> The tool never says a factory is compliant, ready, certified or passing. The most positive sentence it can produce is that your own file is in order as of a date, and that sentence ends by saying it is not a pass.</p>
+      <p><strong>No readiness score.</strong> No percentage, no traffic-light overall grade, no “you are 89 per cent ready”. The headline is a count of what still has to be dealt with.</p>
+      <p><strong>No narrative generator.</strong> Nothing in this tool writes prose about your compliance position for a buyer to read. The exports are your own data in rows.</p>
+      <p><strong>No statutory rates, thresholds or deadlines.</strong> Minimum wages, PF and ESI rates, maximum overtime hours and the rest are set by law and change; they are not in this tool and the tool does not check anything against them. It tracks whether you hold a document and whether it is in date, which is a different question from whether its contents are lawful.</p>
+      <p><strong>No worker-level records.</strong> No names, no employee numbers, no dates of birth, no wage amounts. An age-proof row says a file exists and how complete you say it is. If you need a worker-level register, that is your HR system's job and it should be as carefully protected as this file is.</p>
+      <p><strong>No document storage.</strong> References and, optionally, content hashes. Not scans.</p>
+      <p><strong>No buyer CAP format.</strong> The exports use this tool's own column layout, stated as such in the UI, in the README and in the first row of every export. The corrective-action plan templates issued by the schemes and by individual brands are theirs; if your buyer sent you a spreadsheet, fill in theirs.</p>
+      <p><strong>The reminder lead is a convention.</strong> Sixty days by default, which is this tool's own number and nobody's requirement. It is editable and the arithmetic follows your figure.</p>
+    </details>
+
+    <h2>Related tools in Open MSME</h2>
+    <p>Two neighbouring tools cover ground this one deliberately does not, and neither duplicates it:</p>
+    <pre>PoSH Act Compliance Box — the Indian Sexual Harassment of Women at Workplace
+Act 2013: the Internal Committee, the policy, the annual return.
+  https://sreenivas-sadhu-prabhakara.github.io/posh-act-compliance-box/
+
+DOLE OSH Compliance Pack (RA 11058 / DO 198-18) — Philippine occupational
+safety and health: safety officer training, the OSH committee, WAIR reporting.
+Published alongside this one, so the link may be a short while behind.
+  https://sreenivas-sadhu-prabhakara.github.io/dole-osh-compliance-pack-ra-11058/</pre>
+    <p>Those two implement <em>named statutes</em> and the specific obligations that follow from them. This tool implements neither a statute nor a scheme: it holds your own record of your preparation against whatever code your customer sent. Where a buyer's code asks about harassment prevention or occupational safety, the evidence you record here can point at the registers those tools maintain.</p>
+
+    <div class="note">
+      <p><strong>This is a working aid, not a compliance service.</strong> It is not legal advice, it submits nothing on your behalf, it is connected to no scheme, brand or portal, and it cannot tell you whether you will pass an audit. It knows only what you typed in: a document you did not add cannot appear, a requirement you did not load cannot be assessed, and a date typed wrongly stays wrong.</p>
+      <p>Confirm every requirement against the document your customer actually sent you, at the version they sent it, and every date against the paper it is printed on.</p>
+    </div>
+
+  </div>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+</body>
+</html>

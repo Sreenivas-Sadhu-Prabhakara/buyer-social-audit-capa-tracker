@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'; connect-src 'self'">
+<meta name="robots" content="noindex, nofollow">
+<title>Buyer Social-Audit CAPA Tracker · Open MSME</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> Social-Audit CAPA Tracker <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <span class="tag" id="data-file" title="Where your register is stored"></span>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Garment export · India and the Philippines</p>
+    <h1>Your own record of your own audit preparation</h1>
+    <p class="lede">A self-assessment against the code <em>your customer sent you</em>, an index of where your evidence is kept with expiry reminders, and an append-only corrective-action ledger that says plainly whether any evidence stands behind each claimed closure.</p>
+    <div class="who">
+      <span class="pill">Compliance and HR managers at garment export factories</span>
+      <span class="pill reg">SMETA/Sedex · amfori BSCI · WRAP · SA8000 — named, never reproduced</span>
+      <span class="pill">Runs on your machine</span>
+    </div>
+  </section>
+
+  <p class="caveat-bar" id="caveat"></p>
+
+  <div class="siteline">
+    <div class="field">
+      <label for="asof">As of <span class="hint">leave at today, or look ahead to the first day of the audit</span></label>
+      <div class="inp"><input type="date" id="asof"></div>
+    </div>
+    <div class="field">
+      <label for="window-label">Audit window <span class="hint">set it under Settings</span></label>
+      <div class="inp"><input type="text" id="window-label" readonly></div>
+    </div>
+  </div>
+
+  <nav class="tabs seg" aria-label="Sections">
+    <button type="button" data-tab="board" aria-pressed="true">Readiness board</button>
+    <button type="button" data-tab="vault" aria-pressed="false">Evidence vault</button>
+    <button type="button" data-tab="assess" aria-pressed="false">Self-assessment</button>
+    <button type="button" data-tab="capa" aria-pressed="false">Corrective actions</button>
+    <button type="button" data-tab="chain" aria-pressed="false">Ledger check</button>
+    <button type="button" data-tab="data" aria-pressed="false">Settings &amp; data</button>
+  </nav>
+
+  <p class="flash" id="flash" role="status" aria-live="polite" hidden></p>
+
+  <!-- ───────── readiness board ───────── -->
+  <section class="card panel" id="panel-board">
+    <h2>What still has to be dealt with</h2>
+    <div class="verdict unknown" id="headline"></div>
+
+    <h3 class="sub">Evidence vault</h3>
+    <div class="counts" id="doc-counts"></div>
+    <p class="note">“Nothing recorded” is its own column and is never folded into anything else. A required document with nothing against it is <strong>not</strong> a document that is in order — on an audit-readiness board those are opposite claims.</p>
+
+    <h3 class="sub">Self-assessment</h3>
+    <div class="counts" id="req-counts"></div>
+    <p class="note">“Not assessed” is its own column too. Nobody has looked at those requirements; that is an absence, not a pass.</p>
+
+    <h3 class="sub">Corrective actions</h3>
+    <div class="counts" id="capa-counts"></div>
+    <p class="note">Closed with evidence, closed with <em>no</em> evidence, and still open are three different claims and are counted separately. This tool will not merge the first two.</p>
+
+    <h3 class="sub">Worst first</h3>
+    <ul class="reasons" id="blocking"></ul>
+    <p class="empty" id="blocking-empty" hidden>Nothing is on the blocking list as of this date.</p>
+
+    <div class="note" id="unresolved-note" hidden>
+      <p><strong>Evidence references that no longer match a vault row:</strong> <span id="unresolved"></span></p>
+      <p>Either the row was deleted or the reference was typed wrongly. The ledger keeps the reference because the ledger cannot be edited; this is reported here rather than quietly dropped.</p>
+    </div>
+
+    <p class="note">There is deliberately <strong>no readiness score and no percentage</strong> anywhere in this tool. A percentage is how “eleven documents missing” becomes “89 per cent ready” on somebody's slide.</p>
+  </section>
+
+  <!-- ───────── evidence vault ───────── -->
+  <section class="card panel" id="panel-vault" hidden>
+    <h2>Evidence vault — where your paperwork is, and whether it is in date</h2>
+    <p class="hint">This vault holds <strong>no documents</strong>. Each row is a reference to paper kept somewhere else, plus the dates on it. Nothing is uploaded and nothing is sent anywhere.</p>
+    <div class="tablewrap">
+      <table class="breakdown board" id="vault-table">
+        <thead>
+          <tr><th>Status</th><th>Document</th><th>Category</th><th>Expiry</th><th class="num">Days</th><th>Where it is kept</th><th></th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="empty" id="vault-empty" hidden>The vault is empty. Add the documents your buyer's code calls for, or start from the labelled empty slots under <strong>Settings &amp; data</strong>.</p>
+
+    <h3 class="sub">Add or edit a vault row</h3>
+    <form id="doc-form" autocomplete="off">
+      <input type="hidden" id="doc-key" value="">
+      <div class="row2">
+        <div class="field">
+          <label for="doc-label">What the document is <span class="hint">required</span></label>
+          <div class="inp"><input type="text" id="doc-label" maxlength="200" required></div>
+        </div>
+        <div class="field">
+          <label for="doc-category">Category <span class="hint">your own grouping, used by the roll-up</span></label>
+          <div class="inp"><input type="text" id="doc-category" maxlength="120" list="doc-categories"></div>
+          <datalist id="doc-categories"></datalist>
+        </div>
+      </div>
+      <div class="row3">
+        <div class="field">
+          <label for="doc-issued">Issued on</label>
+          <div class="inp"><input type="date" id="doc-issued"></div>
+        </div>
+        <div class="field">
+          <label for="doc-validity">Validity, months <span class="hint">leave at 0 if you do not know</span></label>
+          <div class="inp"><input type="number" id="doc-validity" min="0" max="600" step="1" value="0"></div>
+        </div>
+        <div class="field">
+          <label for="doc-expires">Expiry printed on it <span class="hint">wins over the validity period</span></label>
+          <div class="inp"><input type="date" id="doc-expires"></div>
+        </div>
+      </div>
+      <div class="field">
+        <label for="doc-locator">Where the paper is kept <span class="hint">“HR cabinet 2, folder A”. Never a worker's name or ID number.</span></label>
+        <div class="inp"><input type="text" id="doc-locator" maxlength="300"></div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="doc-coverage">How complete the file is <span class="hint">a count in your own words, never a list of people</span></label>
+          <div class="inp"><input type="text" id="doc-coverage" maxlength="300" placeholder="42 of 42 production workers on file"></div>
+        </div>
+        <div class="field">
+          <label for="doc-hash">SHA-256 of your own scan <span class="hint">optional; you compute it, the tool only stores the digest</span></label>
+          <div class="inp"><input type="text" id="doc-hash" maxlength="64" pattern="[0-9a-fA-F]{64}"></div>
+        </div>
+      </div>
+      <div class="toggles">
+        <label><input type="checkbox" id="doc-required"> The code I loaded calls for this document</label>
+        <label><input type="checkbox" id="doc-sensitive"> This points at personal data (age proofs, wages, medical)</label>
+        <label><input type="checkbox" id="doc-confirmed"> I have checked these dates against the paper itself</label>
+        <label><input type="checkbox" id="doc-na"> Not applicable here</label>
+      </div>
+      <div class="field">
+        <label for="doc-why">Reason, if not applicable <span class="hint">an exclusion with no reason behind it is the first thing an auditor pulls on</span></label>
+        <div class="inp"><input type="text" id="doc-why" maxlength="600"></div>
+      </div>
+      <div class="btnrow">
+        <button class="btn" type="submit">Save this row</button>
+        <button class="btn" type="button" id="doc-reset">Clear the form</button>
+      </div>
+    </form>
+    <p class="note"><strong>A vault row is editable; the corrective-action ledger is not.</strong> This half of the tool is a working index of where paper is, so a typo in a cabinet reference is fixed by fixing it. The ledger, which is the evidence trail, works the other way: see <em>Corrective actions</em>.</p>
+    <p class="note"><strong>Sensitive rows.</strong> Age proofs exist to show that no worker is underage, so the file they point at holds identity documents of people who may be vulnerable. This tool never stores those documents, never puts any text you type into a log, and never puts anything from your data into an export filename. What it does hold is a note of <em>where they are</em> — which is itself worth protecting. See the README.</p>
+  </section>
+
+  <!-- ───────── self-assessment ───────── -->
+  <section class="card panel" id="panel-assess" hidden>
+    <h2>Self-assessment against the code you loaded</h2>
+    <div class="note">
+      <p><strong>This tool ships no audit code, and it never will.</strong> SMETA/Sedex, amfori BSCI, WRAP and SA8000 are real schemes and their audit codes, pillars, clause text and question sets are the copyrighted property of Sedex, amfori, Worldwide Responsible Accredited Production and Social Accountability International. None of that content is reproduced here, paraphrased or otherwise, and nothing is seeded.</p>
+      <p>Two reasons. It is not ours to copy — and these documents are revised, so a factory working from a stale copy baked into a tool would be preparing for an audit that no longer exists. <strong>The code you are audited against is the one your customer sent you, at the version they sent it.</strong> Type in, in your own short words, the requirements you are being assessed against.</p>
+    </div>
+    <div class="tablewrap">
+      <table class="breakdown board" id="req-table">
+        <thead>
+          <tr><th>Answer</th><th>Ref</th><th>Requirement, in your words</th><th>Section</th><th>Basis</th><th></th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="empty" id="req-empty" hidden>No requirements loaded yet.</p>
+
+    <h3 class="sub">Add or edit a requirement</h3>
+    <form id="req-form" autocomplete="off">
+      <input type="hidden" id="req-id" value="">
+      <div class="row3">
+        <div class="field">
+          <label for="req-ref">Clause or question reference <span class="hint">as it appears in your copy</span></label>
+          <div class="inp"><input type="text" id="req-ref" maxlength="120"></div>
+        </div>
+        <div class="field">
+          <label for="req-section">Section <span class="hint">your own grouping</span></label>
+          <div class="inp"><input type="text" id="req-section" maxlength="120" list="req-sections"></div>
+          <datalist id="req-sections"></datalist>
+        </div>
+        <div class="field">
+          <label for="req-assessed">Assessed on <span class="hint">the day you looked at it</span></label>
+          <div class="inp"><input type="date" id="req-assessed"></div>
+        </div>
+      </div>
+      <div class="field">
+        <label for="req-text">The requirement, summarised in your own words <span class="hint">a short summary, not a transcription — 600 characters</span></label>
+        <div class="inp"><textarea id="req-text" rows="2" maxlength="600"></textarea></div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="req-answer">Where you have got to</label>
+          <select id="req-answer">
+            <option value="notAssessed">Not yet assessed</option>
+            <option value="conforms">We meet this</option>
+            <option value="observation">Met, with an observation</option>
+            <option value="nonConformance">Non-conformance</option>
+            <option value="notApplicable">Not applicable here</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="req-severity">Severity <span class="hint">non-conformances only; your own working grades</span></label>
+          <select id="req-severity">
+            <option value="">— none —</option>
+            <option value="minor">Minor</option>
+            <option value="major">Major</option>
+            <option value="critical">Critical</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="req-why">Reason or note <span class="hint">required for “not applicable”</span></label>
+        <div class="inp"><input type="text" id="req-why" maxlength="600"></div>
+      </div>
+      <div class="btnrow">
+        <button class="btn" type="submit">Save this requirement</button>
+        <button class="btn" type="button" id="req-reset">Clear the form</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- ───────── corrective actions ───────── -->
+  <section class="card panel" id="panel-capa" hidden>
+    <h2>Corrective actions</h2>
+    <p class="hint"><strong>This ledger is append-only.</strong> There is no edit button and no delete button, here or in the API. A correction is a new entry that names the entry it supersedes, and both stay in the trail. The time this tool recorded an entry and the date you say something happened are separate fields, and you cannot set the first one.</p>
+    <div id="capa-list"></div>
+    <p class="empty" id="capa-empty" hidden>No corrective actions raised yet.</p>
+
+    <h3 class="sub">Raise a corrective action</h3>
+    <form id="raise-form" autocomplete="off">
+      <div class="row3">
+        <div class="field">
+          <label for="raise-id">Reference <span class="hint">your own, e.g. CA-1</span></label>
+          <div class="inp"><input type="text" id="raise-id" maxlength="80" required></div>
+        </div>
+        <div class="field">
+          <label for="raise-finding">Against which finding <span class="hint">the clause reference from your self-assessment</span></label>
+          <div class="inp"><input type="text" id="raise-finding" maxlength="120" list="finding-refs"></div>
+          <datalist id="finding-refs"></datalist>
+        </div>
+        <div class="field">
+          <label for="raise-severity">Severity</label>
+          <select id="raise-severity">
+            <option value="minor">Minor</option>
+            <option value="major">Major</option>
+            <option value="critical">Critical</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="raise-title">What has to be put right <span class="hint">one line</span></label>
+        <div class="inp"><input type="text" id="raise-title" maxlength="200" required></div>
+      </div>
+      <div class="row3">
+        <div class="field">
+          <label for="raise-owner">Owner</label>
+          <div class="inp"><input type="text" id="raise-owner" maxlength="120"></div>
+        </div>
+        <div class="field">
+          <label for="raise-due">Due on</label>
+          <div class="inp"><input type="date" id="raise-due"></div>
+        </div>
+        <div class="field">
+          <label for="raise-author">Recorded by <span class="hint">you</span></label>
+          <div class="inp"><input type="text" id="raise-author" maxlength="120"></div>
+        </div>
+      </div>
+      <div class="btnrow"><button class="btn" type="submit">Raise it</button></div>
+    </form>
+
+    <h3 class="sub">Add to the trail of an action</h3>
+    <form id="entry-form" autocomplete="off">
+      <div class="row3">
+        <div class="field">
+          <label for="entry-capa">Action</label>
+          <select id="entry-capa"></select>
+        </div>
+        <div class="field">
+          <label for="entry-kind">What you are recording</label>
+          <select id="entry-kind">
+            <option value="note">A note on progress</option>
+            <option value="evidence">Evidence references</option>
+            <option value="closureClaimed">A claim that it is closed</option>
+            <option value="verifiedInternally">Somebody here checked the fix</option>
+            <option value="reopened">Reopen it</option>
+            <option value="correction">A correction to an earlier entry</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="entry-asserted">The date you say it happened <span class="hint">may be in the past, never in the future</span></label>
+          <div class="inp"><input type="date" id="entry-asserted"></div>
+        </div>
+      </div>
+      <div class="field">
+        <label for="entry-text">In your own words</label>
+        <div class="inp"><textarea id="entry-text" rows="2" maxlength="600"></textarea></div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="entry-evidence">Vault references <span class="hint">pick the rows that evidence the fix</span></label>
+          <select id="entry-evidence" multiple size="4"></select>
+        </div>
+        <div class="field">
+          <label for="entry-author">Recorded by</label>
+          <div class="inp"><input type="text" id="entry-author" maxlength="120"></div>
+        </div>
+      </div>
+      <div class="correction-only" id="correction-fields" hidden>
+        <div class="row3">
+          <div class="field">
+            <label for="entry-supersedes">Entry being superseded</label>
+            <select id="entry-supersedes"></select>
+          </div>
+          <div class="field">
+            <label for="entry-title">Title, carried over <span class="hint">a correction replaces the entry in full</span></label>
+            <div class="inp"><input type="text" id="entry-title" maxlength="200"></div>
+          </div>
+          <div class="field">
+            <label for="entry-due">Due on, carried over</label>
+            <div class="inp"><input type="date" id="entry-due"></div>
+          </div>
+        </div>
+        <div class="row3">
+          <div class="field">
+            <label for="entry-owner">Owner, carried over</label>
+            <div class="inp"><input type="text" id="entry-owner" maxlength="120"></div>
+          </div>
+          <div class="field">
+            <label for="entry-finding">Finding, carried over</label>
+            <div class="inp"><input type="text" id="entry-finding" maxlength="120"></div>
+          </div>
+          <div class="field">
+            <label for="entry-severity">Severity, carried over</label>
+            <select id="entry-severity">
+              <option value="">— none —</option>
+              <option value="minor">Minor</option>
+              <option value="major">Major</option>
+              <option value="critical">Critical</option>
+            </select>
+          </div>
+        </div>
+        <p class="note">A correction <strong>replaces</strong> the entry it supersedes: the superseded entry contributes nothing to the state afterwards. Carry over every value that is still right, or the action loses it. Only a “raised” or a “note” entry can be corrected — a closure claim is withdrawn by reopening the action, not corrected away.</p>
+      </div>
+      <div class="btnrow"><button class="btn" type="submit">Append to the trail</button></div>
+    </form>
+  </section>
+
+  <!-- ───────── ledger check ───────── -->
+  <section class="card panel" id="panel-chain" hidden>
+    <h2>Has the ledger been changed since it was recorded?</h2>
+    <div class="verdict unknown" id="verify-result"></div>
+    <p class="note">Each entry is hashed over its own contents and the hash of the entry before it, under the version tag <code id="chain-tag"></code>. Re-walking the chain shows whether every entry still hashes to the value stored beside it. That is a narrow claim and the only one made here: <strong>it will not stop anyone editing the data file, but it will name the entry where the edit landed.</strong></p>
+    <p class="note">It cannot tell you the file was not replaced wholesale with one built from scratch. For that, write down the head hash below — somewhere outside this machine — each time you finish a round of corrective actions.</p>
+    <div class="btnrow">
+      <button class="btn" type="button" id="verify-again">Check the chain again</button>
+      <a class="btn" id="dl-ledger" href="/api/capa-ledger-trail.csv" download>Download the trail</a>
+    </div>
+  </section>
+
+  <!-- ───────── settings and data ───────── -->
+  <section class="card panel" id="panel-data" hidden>
+    <h2>Settings &amp; data</h2>
+
+    <h3 class="sub">The factory</h3>
+    <form id="settings-form" autocomplete="off">
+      <div class="row3">
+        <div class="field">
+          <label for="set-name">Factory name</label>
+          <div class="inp"><input type="text" id="set-name" maxlength="200"></div>
+        </div>
+        <div class="field">
+          <label for="set-unit">Unit</label>
+          <div class="inp"><input type="text" id="set-unit" maxlength="200"></div>
+        </div>
+        <div class="field">
+          <label for="set-workers">Workers <span class="hint">a headcount only</span></label>
+          <div class="inp"><input type="number" id="set-workers" min="0" step="1" value="0"></div>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="set-market">Market</label>
+          <select id="set-market">
+            <option value="">— not stated —</option>
+            <option value="India">India</option>
+            <option value="Philippines">Philippines</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="set-buyer">Buyer asking for the audit</label>
+          <div class="inp"><input type="text" id="set-buyer" maxlength="200"></div>
+        </div>
+      </div>
+
+      <h3 class="sub">The code you were sent</h3>
+      <div class="row3">
+        <div class="field">
+          <label for="set-scheme">Scheme</label>
+          <select id="set-scheme"></select>
+        </div>
+        <div class="field">
+          <label for="set-code-title">Document title, as your customer wrote it</label>
+          <div class="inp"><input type="text" id="set-code-title" maxlength="200"></div>
+        </div>
+        <div class="field">
+          <label for="set-code-version">Version</label>
+          <div class="inp"><input type="text" id="set-code-version" maxlength="200"></div>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="set-code-received">Received on</label>
+          <div class="inp"><input type="date" id="set-code-received"></div>
+        </div>
+        <div class="field">
+          <label for="set-code-source">Where it came from <span class="hint">an email, a buyer portal, a consultant</span></label>
+          <div class="inp"><input type="text" id="set-code-source" maxlength="200"></div>
+        </div>
+      </div>
+      <div class="toggles">
+        <label><input type="checkbox" id="set-code-confirmed"> Somebody has checked that the requirements typed in here match that document, at that version</label>
+      </div>
+
+      <h3 class="sub">The audit window and the reminder lead</h3>
+      <div class="row3">
+        <div class="field">
+          <label for="set-window-from">Audit window starts</label>
+          <div class="inp"><input type="date" id="set-window-from"></div>
+        </div>
+        <div class="field">
+          <label for="set-window-to">Audit window ends</label>
+          <div class="inp"><input type="date" id="set-window-to"></div>
+        </div>
+        <div class="field">
+          <label for="set-lead">Reminder lead, days <span class="hint">this tool's own convention, not anybody's requirement</span></label>
+          <div class="inp"><input type="number" id="set-lead" min="0" max="730" step="1"></div>
+        </div>
+      </div>
+      <div class="btnrow"><button class="btn" type="submit">Save settings</button></div>
+    </form>
+
+    <h3 class="sub">Start the vault from labelled empty slots</h3>
+    <p class="hint">Twenty rows with a label and a category and <strong>nothing else</strong> — no dates, no validity periods, no legal assertion of any kind. Every one of them reads “nothing recorded” until you fill it in, and the periods are left at nought deliberately: the validity of a fire NOC or a licence depends on the authority that issued it and there is no national figure to seed. Delete what does not apply and add your own.</p>
+    <div class="btnrow"><button class="btn" type="button" id="add-starters">Add the empty slots</button></div>
+
+    <h3 class="sub">Export</h3>
+    <p class="hint">Every filename is a fixed string. Nothing from your data — not the factory name, not the buyer, and above all nothing identifying a worker — reaches a filename.</p>
+    <div class="btnrow">
+      <a class="btn" id="dl-vault" href="/api/evidence-vault.csv" download>Evidence vault</a>
+      <a class="btn" id="dl-capa" href="/api/corrective-actions.csv" download>Corrective actions</a>
+      <a class="btn" id="dl-assess" href="/api/self-assessment.csv" download>Self-assessment</a>
+    </div>
+    <div class="note">
+      <p><strong>The column layout of these exports is this tool's own working layout.</strong> It is not any audit scheme's prescribed format and no auditor has asked for it. SMETA, amfori BSCI, WRAP and SA8000 each have their own corrective-action plan formats, which belong to their owners and are not reproduced here. If your buyer sent you a CAP spreadsheet, <strong>their</strong> columns are the ones to fill in; this export is for your own records and for pasting into theirs.</p>
+    </div>
+
+    <h3 class="sub">Where your data is</h3>
+    <p class="note" id="data-file-full"></p>
+    <div class="note">
+      <p><strong>One file, on this machine, readable by whoever can read it.</strong> It is written with owner-only permissions (0600), so on this computer that is the account running the tool and anyone with administrator rights — plus anyone holding a backup of it. Nothing leaves this machine: there is no account, no telemetry, no update check, no third-party script or font, and no connection to Sedex, amfori, WRAP, SAI or any brand portal.</p>
+      <p><strong>What a copy of this file would expose.</strong> Not your documents — it holds none. It would expose the shape of your compliance position: which documents you hold and which you do not, which are expired, every non-conformance you have recorded against yourself, every corrective action and whether you closed it with nothing behind it — and, row by row, <em>where in your factory the age proofs and wage registers are kept</em>. Treat it the way you treat the cabinet it points at.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
